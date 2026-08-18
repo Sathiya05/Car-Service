@@ -1,0 +1,879 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Service · Driver Dashboard</title>
+  <meta name="description" content="Complete user dashboard for a car service & repair center – manage vehicles, appointments, service history, wishlist, notifications, profile & settings." />
+  <!-- Tailwind via CDN (lightweight) -->
+   <link rel="icon" href="assets/icons/favicon-main.svg" type="image/svg+xml">
+  <script src="tailwindcss.js"></script>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    /* ----- Reset & Variables (Car Service Theme) ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #2563EB;
+      --primary-dark: #1D4ED8;
+      --primary-light: #dbeafe;
+      --gray-50: #f6f8f9;
+      --gray-100: #eef1f3;
+      --gray-200: #dce2e7;
+      --gray-300: #bcc7cf;
+      --gray-400: #889aa8;
+      --gray-500: #5b6f7d;
+      --gray-600: #3b4d5a;
+      --gray-700: #232f38;
+      --gray-800: #141c22;
+      --gray-900: #0b1115;
+      --radius: 16px;
+      --shadow-sm: 0 8px 24px rgba(0,0,0,0.04);
+      --shadow-md: 0 16px 40px rgba(0,0,0,0.06);
+      --transition: 0.25s ease;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-display: 'Segoe UI', system-ui, sans-serif;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--gray-50);
+      color: var(--gray-700);
+      transition: background 0.2s, color 0.2s;
+      min-height: 100vh;
+      padding-top: 70px;
+    }
+    /* Dark mode overrides */
+    .dark {
+      --gray-50: #0e1419;
+      --gray-100: #19222a;
+      --gray-200: #26323d;
+      --gray-300: #3f4f5d;
+      --gray-400: #6d7f8d;
+      --gray-500: #9aacb9;
+      --gray-600: #c2d0da;
+      --gray-700: #dce6ec;
+      --gray-800: #edf2f5;
+      --gray-900: #f6f9fb;
+      background: #0b1115;
+      color: #dce6ec;
+    }
+    .dark .card,
+    .dark .profile-card,
+    .dark .profile-detail-item,
+    .dark .stat-card,
+    .dark .wishlist-card,
+    .dark .settings-card,
+    .dark header {
+      background: #16202a !important;
+      border-color: #26323d !important;
+    }
+
+    /* ----- Sticky Top Navbar ----- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      background: #fff;
+      border-bottom: 1px solid var(--gray-200);
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      transition: var(--transition);
+    }
+    html[dir="ltr"] header { padding-left: 320px; }
+    html[dir="rtl"] header { padding-right: 320px; }
+
+    /* ----- Sidebar (car service style) ----- */
+    .user-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 280px;
+      height: 100vh;
+      background: #fff;
+      border-right: 1px solid var(--gray-200);
+      padding: 24px 20px;
+      overflow-y: auto;
+      z-index: 100;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    html[dir="rtl"] .user-sidebar {
+      left: auto;
+      right: 0;
+      border-right: none;
+      border-left: 1px solid var(--gray-200);
+    }
+    .dark .user-sidebar { background: #111b24; border-color: #26323d; }
+    .user-sidebar .logo {
+      margin-bottom:32px; display:flex; align-items:center; gap:10px;
+      text-decoration:none; flex-shrink:0; white-space:nowrap; position:relative;
+    }
+    .user-sidebar .logo:hover .logo-icon-wrap { transform:scale(1.05); box-shadow:0 8px 25px rgba(37,99,235,0.3); }
+    .user-sidebar .logo-icon-wrap {
+      width:40px; height:40px; background:linear-gradient(135deg,#2563EB,#1D4ED8);
+      border-radius:12px; display:flex; align-items:center; justify-content:center;
+      box-shadow:0 4px 15px rgba(37,99,235,0.25); transition:all 0.3s ease; position:relative;
+      flex-shrink:0;
+    }
+    .user-sidebar .logo-icon-wrap svg { width:20px; height:20px; color:#fff; }
+    .user-sidebar .logo-icon-wrap .logo-badge {
+      position:absolute; top:-3px; right:-3px; width:12px; height:12px;
+      background:#F97316; border-radius:50%; border:2px solid #fff; transition:border-color 0.5s;
+    }
+    .user-sidebar .logo-text-main {
+      font-size:0.95rem; font-weight:800; letter-spacing:-0.01em;
+      color:#1F2937; line-height:1.2; display:block; transition:color 0.5s;
+    }
+    .user-sidebar .logo-text-sub {
+      font-size:0.55rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;
+      color:#6B7280; line-height:1.2; display:block; transition:color 0.5s;
+    }
+    .dark .user-sidebar .logo-text-main { color:#F9FAFB; }
+    .dark .user-sidebar .logo-text-sub { color:#9CA3AF; }
+    .dark .user-sidebar .logo-icon-wrap .logo-badge { border-color:#111b24; }
+    .sidebar-menu { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      color: var(--gray-500);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.15s;
+      cursor: pointer;
+    }
+    .sidebar-item i { width: 22px; text-align: center; font-size: 1rem; }
+    .sidebar-item:hover { background: var(--gray-100); color: var(--gray-700); }
+    .dark .sidebar-item:hover { background: #26323d; color: #edf2f5; }
+    .sidebar-item.active {
+      background: var(--primary);
+      color: #fff !important;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .sidebar-item.logout {
+      margin-top: auto;
+      border-top: 1px solid var(--gray-200);
+      padding-top: 20px;
+      color: #b91c1c;
+    }
+    .dark .sidebar-item.logout { border-color: #26323d; color: #f87171; }
+
+    /* Toggle Button */
+    .sidebar-toggle {
+      background: transparent;
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--gray-600);
+      cursor: pointer;
+    }
+    .dark .sidebar-toggle { border-color: #26323d; color: #c2d0da; }
+
+    /* Main Frame Layout */
+    .user-main {
+      margin-left: 280px;
+      padding: 32px 40px 60px;
+      max-width: 1440px;
+      transition: var(--transition);
+    }
+    html[dir="rtl"] .user-main { margin-left: 0; margin-right: 280px; }
+
+    /* ----- Dashboard Styling Elements (car service) ----- */
+    .card, .stat-card, .profile-detail-item, .settings-card {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+    .stat-card { padding: 24px 20px; text-align: center; }
+    .stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .stat-card-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.3rem; margin-bottom: 12px;
+    }
+    .stat-card h3 { font-size: 1.8rem; font-weight: 700; margin-bottom: 2px; }
+    .stat-card p { color: var(--gray-400); font-size: 0.85rem; }
+
+    /* Tables */
+    .table-container { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th { text-align: left; padding: 12px 8px; color: var(--gray-400); font-weight: 500; border-bottom: 1px solid var(--gray-200); }
+    html[dir="rtl"] th { text-align: right; }
+    td { padding: 14px 8px; border-bottom: 1px solid var(--gray-100); }
+    .dark td { border-color: #26323d; }
+
+    /* Badges */
+    .badge { display: inline-block; padding: 4px 14px; border-radius: 40px; font-size: 0.7rem; font-weight: 600; }
+    .badge-warning { background: #fef3c7; color: #92400e; }
+    .badge-info { background: #dbeafe; color: #1e40af; }
+    .badge-success { background: #d1fae5; color: #065f46; }
+    .badge-danger { background: #fee2e2; color: #991b1b; }
+
+    /* Notification items */
+    .notification-item { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--gray-100); }
+    .notification-item:last-child { border-bottom: 0; }
+    .notification-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--primary); flex-shrink: 0; margin-top: 6px; }
+    .notification-dot.read { background: var(--gray-300); }
+
+    /* Wishlist Cards */
+    .wishlist-card { background: var(--gray-50); border-radius: 12px; overflow: hidden; transition: var(--transition); border: 1px solid transparent; }
+    .wishlist-image img { width: 100%; height: 140px; object-fit: cover; }
+    .wishlist-body { padding: 12px; }
+
+    /* Toggle Switch */
+    .toggle-switch { width: 44px; height: 24px; background: var(--gray-300); border-radius: 40px; position: relative; cursor: pointer; transition: 0.2s; flex-shrink: 0; }
+    .toggle-switch.active { background: var(--primary); }
+    .toggle-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; background: #fff; border-radius: 50%; transition: 0.2s; }
+    .toggle-switch.active::after { left: 22px; }
+
+    /* Section pages */
+    .section-page { display: block; }
+    .section-page.hidden { display: none; }
+    .page-title { font-family: var(--font-display); font-size: 1.8rem; font-weight: 600; margin-bottom: 4px; }
+    .page-sub { color: var(--gray-500); font-size: 0.9rem; margin-bottom: 24px; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      header { padding: 0 20px !important; }
+      .user-sidebar { transform: translateX(-100%); }
+      html[dir="rtl"] .user-sidebar { transform: translateX(100%); }
+      .sidebar-toggle { display: inline-flex; }
+      .user-main { margin-left: 0 !important; margin-right: 0 !important; padding: 24px 20px; }
+      .user-sidebar.open { transform: translateX(0) !important; }
+    }
+    
+    .fade-in { animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+
+    /* profile avatar */
+    .profile-avatar-lg {
+      width: 80px; height: 80px; border-radius: 40px;
+      background: var(--primary); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; font-weight: 600; margin: 0 auto 12px;
+    }
+    .profile-avatar-sm {
+      width: 40px; height: 40px; border-radius: 40px;
+      background: var(--primary); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 600;
+    }
+
+    /* fix for justify-content-center typo in inline style */
+    .justify-content-center { justify-content: center; }
+
+    /* Settings Page Styles */
+    .settings-group { margin-bottom: 24px; }
+    .settings-heading {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--gray-700);
+    }
+    .dark .settings-heading { color: var(--gray-600); }
+
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--gray-100);
+      gap: 16px;
+    }
+    .setting-row:last-child { border-bottom: none; }
+    .dark .setting-row { border-color: #26323d; }
+
+    .setting-info { flex: 1; }
+    .setting-label { font-weight: 600; font-size: 0.9rem; margin-bottom: 2px; }
+    .setting-desc { font-size: 0.8rem; color: var(--gray-400); }
+
+    .form-group { margin-bottom: 16px; }
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--gray-600);
+    }
+    .dark .form-label { color: var(--gray-400); }
+
+    .form-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      background: transparent;
+      color: inherit;
+      transition: var(--transition);
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    .dark .form-input { border-color: #3f4f5d; }
+    .dark .form-input:focus { border-color: var(--primary); }
+
+    .btn-primary {
+      padding: 10px 24px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      padding: 10px 24px;
+      background: transparent;
+      color: var(--gray-600);
+      border: 1.5px solid var(--gray-200);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn-secondary:hover {
+      background: var(--gray-100);
+      border-color: var(--gray-300);
+    }
+    .dark .btn-secondary { border-color: #3f4f5d; color: var(--gray-400); }
+    .dark .btn-secondary:hover { background: #26323d; }
+
+    .btn-danger {
+      padding: 10px 24px;
+      background: transparent;
+      color: #dc2626;
+      border: 1.5px solid #fecaca;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn-danger:hover {
+      background: #fef2f2;
+      border-color: #dc2626;
+    }
+    .dark .btn-danger { border-color: #7f1d1d; color: #f87171; }
+    .dark .btn-danger:hover { background: #7f1d1d; }
+  </style>
+</head>
+<body>
+
+<!-- STICKY TOP NAVBAR -->
+<header>
+  <div class="flex items-center gap-4">
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+      <i class="fas fa-bars"></i>
+    </button>
+    <a href="index.html" class="flex items-center gap-2 md:hidden text-decoration-none flex-shrink-0">
+      <div style="width:32px;height:32px;background:linear-gradient(135deg,#2563EB,#1D4ED8);border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 15px rgba(37,99,235,0.25);position:relative;flex-shrink:0;">
+        <svg style="width:16px;height:16px;color:#fff;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" fill="currentColor"/>
+          <path d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10l2-1h2m10 1l2-1V8a1 1 0 00-1-1h-4m-4 8H7m6 0a2 2 0 002-2v-3a2 2 0 00-2-2H9a2 2 0 00-2 2v3a2 2 0 002 2zm6-6h2"/>
+        </svg>
+        <div style="position:absolute;top:-2px;right:-2px;width:8px;height:8px;background:#F97316;border-radius:50%;border:1.5px solid #fff;"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;line-height:1;">
+        <span style="font-size:0.85rem;font-weight:800;color:#1F2937;letter-spacing:-0.01em;">Car Service</span>
+        <span style="font-size:0.45rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6B7280;">& Repair Center</span>
+      </div>
+    </a>
+  </div>
+  
+  <div class="flex items-center gap-4">
+    <!-- Direction Toggle -->
+    <button class="dir-toggle" data-dir-toggle aria-label="Toggle direction" style="width:38px;height:38px;border-radius:10px;border:1.5px solid var(--gray-200);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.7rem;color:var(--gray-600);transition:0.2s;">
+      <span>RTL</span>
+    </button>
+    
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme" style="width:38px;height:38px;border-radius:10px;border:1.5px solid var(--gray-200);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--gray-600);transition:0.2s;">
+      <i class="fas fa-moon theme-icon-moon"></i>
+      <i class="fas fa-sun theme-icon-sun" style="display:none;"></i>
+    </button>
+
+    <!-- User Mini Profile Info -->
+    <div class="flex items-center gap-3">
+      <div class="hidden sm:block text-right">
+        <div class="font-semibold text-sm">Daniel Costa</div>
+        <div class="text-xs text-gray-400">Driver since 2021</div>
+      </div>
+      <div class="profile-avatar-sm">DC</div>
+    </div>
+  </div>
+</header>
+
+<!-- SIDEBAR -->
+<aside class="user-sidebar" id="userSidebar">
+  <div class="flex flex-col h-full">
+    <a href="index.html" class="logo">
+      <div class="logo-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" fill="currentColor"/>
+          <path d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10l2-1h2m10 1l2-1V8a1 1 0 00-1-1h-4m-4 8H7m6 0a2 2 0 002-2v-3a2 2 0 00-2-2H9a2 2 0 00-2 2v3a2 2 0 002 2zm6-6h2"/>
+        </svg>
+        <div class="logo-badge"></div>
+      </div>
+      <div class="block">
+        <span class="logo-text-main">Car Service</span>
+        <span class="logo-text-sub">& Repair Center</span>
+      </div>
+    </a>
+    <nav class="sidebar-menu" id="sidebarMenu">
+      <a class="sidebar-item active" data-section="dashboard"><i class="fas fa-th-large"></i> Dashboard</a>
+      <a class="sidebar-item" data-section="vehicles"><i class="fas fa-car-side"></i> My Vehicles</a>
+      <a class="sidebar-item" data-section="services"><i class="fas fa-tools"></i> Service History</a>
+      <a class="sidebar-item" data-section="appointments"><i class="fas fa-calendar-check"></i> Appointments</a>
+      <a class="sidebar-item" data-section="wishlist"><i class="fas fa-heart"></i> Wishlist</a>
+      <a class="sidebar-item" data-section="notifications"><i class="fas fa-bell"></i> Notifications</a>
+      <a class="sidebar-item" data-section="profile"><i class="fas fa-user"></i> My Profile</a>
+      <a class="sidebar-item" data-section="settings"><i class="fas fa-cog"></i> Settings</a>
+      <a class="sidebar-item logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </nav>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT WINDOW -->
+<main class="user-main" id="mainContent">
+
+  <!-- ========== DASHBOARD SECTION ========== -->
+  <div id="section-dashboard" class="section-page fade-in">
+    <div class="mb-6">
+      <h1 class="page-title">Driver Dashboard</h1>
+      <p class="page-sub">Welcome back, Daniel. Your car service at a glance.</p>
+    </div>
+
+    <!-- Mini Profile View Grid -->
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 mb-8">
+      <div class="profile-card p-6 text-center card">
+        <div class="profile-avatar-lg">DC</div>
+        <h2 class="font-display text-lg font-bold mb-1">Daniel Costa</h2>
+        <p class="text-xs text-gray-400 mb-4">Premium Member · since 2021</p>
+        <p class="text-sm text-gray-500 mb-1 flex items-center justify-center gap-2"><i class="fas fa-envelope"></i> daniel.c@email.com</p>
+        <p class="text-sm text-gray-500 mb-4 flex items-center justify-center gap-2"><i class="fas fa-phone"></i> +44 7700 900987</p>
+        <a href="#" class="text-[var(--primary)] text-sm font-semibold active-link" data-section="profile"><i class="fas fa-edit"></i> View Full Profile</a>
+      </div>
+      
+      <div class="xl:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="profile-detail-item p-5">
+          <div class="text-xs uppercase tracking-wider text-gray-400 mb-1">Primary Vehicle</div>
+          <div class="font-semibold text-sm"><i class="fas fa-car text-[var(--primary)] mr-2"></i> BMW 330i · 2022</div>
+        </div>
+        <div class="profile-detail-item p-5">
+          <div class="text-xs uppercase tracking-wider text-gray-400 mb-1">Preferred Mechanic</div>
+          <div class="font-semibold text-sm"><i class="fas fa-user-cog text-[var(--primary)] mr-2"></i> Elena Vogt</div>
+        </div>
+        <div class="profile-detail-item p-5">
+          <div class="text-xs uppercase tracking-wider text-gray-400 mb-1">Total Services</div>
+          <div class="font-semibold text-sm"><i class="fas fa-clipboard-list text-[var(--primary)] mr-2"></i> 6 services completed</div>
+        </div>
+        <div class="profile-detail-item p-5">
+          <div class="text-xs uppercase tracking-wider text-gray-400 mb-1">Last Visit</div>
+          <div class="font-semibold text-sm"><i class="fas fa-calendar text-[var(--primary)] mr-2"></i> 20 Jul 2026</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Stats Metric Rows (Car Service) -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+      <div class="stat-card card"><div class="stat-card-icon bg-[#2563EB]"><i class="fas fa-car"></i></div><h3>2</h3><p>Active Vehicles</p></div>
+      <div class="stat-card card"><div class="stat-card-icon bg-[#2b6e8a]"><i class="fas fa-spinner"></i></div><h3>1</h3><p>Service in progress</p></div>
+      <div class="stat-card card"><div class="stat-card-icon bg-[#1f7a5a]"><i class="fas fa-check-circle"></i></div><h3>6</h3><p>Services Done</p></div>
+      <div class="stat-card card"><div class="stat-card-icon bg-[#b9773b]"><i class="fas fa-heart"></i></div><h3>3</h3><p>Wishlist Parts</p></div>
+    </div>
+
+    <!-- Active Service & Upcoming Appointments -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="card p-6">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="font-display text-lg font-bold">Active Services</h3>
+          <a href="#" class="nav-link text-[var(--primary)] text-sm" data-section="services">View All <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead><tr><th>Service ID</th><th>Vehicle</th><th>Status</th><th>Amount</th></tr></thead>
+            <tbody>
+              <tr><td><strong>#SRV-422</strong></td><td>BMW 330i</td><td><span class="badge badge-warning">In Progress</span></td><td>£340</td></tr>
+              <tr><td><strong>#SRV-418</strong></td><td>Audi A4</td><td><span class="badge badge-info">Diagnostic</span></td><td>£95</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+      <div class="card p-6">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="font-display text-lg font-bold">Upcoming Appointments</h3>
+          <a href="#" class="nav-link text-[var(--primary)] text-sm" data-section="appointments">View All <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="notification-item"><div class="notification-dot"></div><div><p class="text-sm"><strong>Oil Change</strong> · BMW 330i</p><p class="text-xs text-gray-500">28 Jul 2026 · 9:30 AM</p></div></div>
+        <div class="notification-item"><div class="notification-dot"></div><div><p class="text-sm"><strong>Brake Inspection</strong> · Audi A4</p><p class="text-xs text-gray-500">3 Aug 2026 · 2:00 PM</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MY VEHICLES SECTION ========== -->
+  <div id="section-vehicles" class="section-page hidden fade-in">
+    <h1 class="page-title">My Vehicles</h1>
+    <p class="page-sub">Manage your registered cars and service plans.</p>
+    <div class="card p-6">
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Make & Model</th><th>Year</th><th>License</th><th>Last Service</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><strong>BMW 330i</strong></td><td>2022</td><td>LK69 BRT</td><td>12 Jul 2026</td><td><span class="badge badge-success">Active</span></td></tr>
+            <tr><td><strong>Audi A4</strong></td><td>2020</td><td>YE21 WSP</td><td>02 Jun 2026</td><td><span class="badge badge-warning">Due for service</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SERVICE HISTORY SECTION ========== -->
+  <div id="section-services" class="section-page hidden fade-in">
+    <h1 class="page-title">Service History</h1>
+    <p class="page-sub">Complete record of repairs and maintenance.</p>
+    <div class="card p-6">
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Date</th><th>Vehicle</th><th>Service</th><th>Mileage</th><th>Amount</th></tr></thead>
+          <tbody>
+            <tr><td>12 Jul 2026</td><td>BMW 330i</td><td>Oil & Filter</td><td>28,400</td><td>£180</td></tr>
+            <tr><td>02 Jun 2026</td><td>Audi A4</td><td>Brake pads + disc</td><td>41,200</td><td>£420</td></tr>
+            <tr><td>15 Apr 2026</td><td>BMW 330i</td><td>Seasonal check</td><td>26,100</td><td>£95</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== APPOINTMENTS SECTION ========== -->
+  <div id="section-appointments" class="section-page hidden fade-in">
+    <h1 class="page-title">Appointments</h1>
+    <p class="page-sub">Schedule and track your service visits.</p>
+    <div class="card p-6 mb-6">
+      <h3 class="font-display text-lg font-bold mb-4">Upcoming Schedule</h3>
+      <div class="notification-item"><div class="notification-dot"></div><div><p class="text-sm"><strong>Oil Change</strong> · BMW 330i</p><p class="text-xs text-gray-500">28 Jul 2026 at 9:30 AM (Elena Vogt)</p></div></div>
+      <div class="notification-item"><div class="notification-dot"></div><div><p class="text-sm"><strong>Brake Inspection</strong> · Audi A4</p><p class="text-xs text-gray-500">3 Aug 2026 at 2:00 PM (Markus)</p></div></div>
+    </div>
+  </div>
+
+  <!-- ========== WISHLIST SECTION (car parts / accessories) ========== -->
+  <div id="section-wishlist" class="section-page hidden fade-in">
+    <h1 class="page-title">Wishlist</h1>
+    <p class="page-sub">Saved parts & accessories.</p>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+      <div class="wishlist-card card"><div class="wishlist-image"><img src="assets/images/Services5.jpg" alt="wheel"></div><div class="wishlist-body"><h4 class="text-sm font-semibold">Alloy Wheel Set</h4><p class="text-xs text-[var(--primary)] font-bold">£1,200</p></div></div>
+      <div class="wishlist-card card"><div class="wishlist-image"><img src="assets/images/Services3.jpg" alt="brake"></div><div class="wishlist-body"><h4 class="text-sm font-semibold">Performance Brake Kit</h4><p class="text-xs text-[var(--primary)] font-bold">£480</p></div></div>
+    </div>
+  </div>
+
+  <!-- ========== NOTIFICATIONS SECTION ========== -->
+  <div id="section-notifications" class="section-page hidden fade-in">
+    <h1 class="page-title">Notifications</h1>
+    <p class="page-sub">Service reminders and updates.</p>
+    <div class="card p-6">
+      <div class="notification-item"><div class="notification-dot"></div><div><p class="text-sm"><strong>BMW 330i</strong> oil change due in 200 miles.</p><p class="text-xs text-gray-400 mt-1">1 day ago</p></div></div>
+      <div class="notification-item"><div class="notification-dot read"></div><div><p class="text-sm">Your <strong>brake pads</strong> order is ready for pickup.</p><p class="text-xs text-gray-400 mt-1">3 days ago</p></div></div>
+    </div>
+  </div>
+
+  <!-- ========== PROFILE SECTION ========== -->
+  <div id="section-profile" class="section-page hidden fade-in">
+    <h1 class="page-title">My Profile</h1>
+    <p class="page-sub">Personal and contact details.</p>
+    <div class="card p-6 max-w-xl">
+      <div class="profile-avatar-lg">DC</div>
+      <h3 class="text-center font-display text-xl font-bold mt-2">Daniel Costa</h3>
+      <p class="text-center text-sm text-gray-400 mb-6">Premium Driver</p>
+      <div class="border-t pt-4 space-y-2">
+        <p class="text-sm"><i class="fas fa-envelope text-[var(--primary)] w-6"></i> daniel.c@email.com</p>
+        <p class="text-sm"><i class="fas fa-phone text-[var(--primary)] w-6"></i> +44 7700 900987</p>
+        <p class="text-sm"><i class="fas fa-map-pin text-[var(--primary)] w-6"></i> 12 Auto Lane, London</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SETTINGS SECTION ========== -->
+  <div id="section-settings" class="section-page hidden fade-in">
+    <h1 class="page-title">Settings</h1>
+    <p class="page-sub">Customize your dashboard experience.</p>
+
+    <!-- Personal Information -->
+    <div class="settings-group mb-6">
+      <h3 class="settings-heading">Personal Information</h3>
+      <div class="card p-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-input" value="Daniel">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-input" value="Costa">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" value="daniel.c@email.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" class="form-input" value="+44 7700 900987">
+          </div>
+          <div class="form-group sm:col-span-2">
+            <label class="form-label">Address</label>
+            <input type="text" class="form-input" value="12 Auto Lane, London, UK">
+          </div>
+        </div>
+        <button class="btn-primary mt-4">Save Changes</button>
+      </div>
+    </div>
+
+    <!-- Notification Preferences -->
+    <div class="settings-group mb-6">
+      <h3 class="settings-heading">Notification Preferences</h3>
+      <div class="card p-6">
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-label">Email Notifications</div>
+            <div class="setting-desc">Receive email updates for service reminders and promotions</div>
+          </div>
+          <div class="toggle-switch active" data-toggle="email-notif"></div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-label">SMS Notifications</div>
+            <div class="setting-desc">Get text messages for appointment confirmations and status updates</div>
+          </div>
+          <div class="toggle-switch" data-toggle="sms-notif"></div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-label">Service Reminders</div>
+            <div class="setting-desc">Receive reminders before scheduled maintenance and inspections</div>
+          </div>
+          <div class="toggle-switch active" data-toggle="service-remind"></div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-label">Promotional Offers</div>
+            <div class="setting-desc">Get notified about special deals and seasonal discounts</div>
+          </div>
+          <div class="toggle-switch" data-toggle="promo-offers"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Security -->
+    <div class="settings-group mb-6">
+      <h3 class="settings-heading">Security</h3>
+      <div class="card p-6">
+        <div class="form-group mb-4">
+          <label class="form-label">Current Password</label>
+          <input type="password" class="form-input" placeholder="Enter current password">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          <div class="form-group">
+            <label class="form-label">New Password</label>
+            <input type="password" class="form-input" placeholder="Enter new password">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <input type="password" class="form-input" placeholder="Confirm new password">
+          </div>
+        </div>
+        <button class="btn-primary">Update Password</button>
+      </div>
+    </div>
+
+    <!-- Appearance -->
+    <div class="settings-group mb-6">
+      <h3 class="settings-heading">Appearance</h3>
+      <div class="card p-6">
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-label">Dark Theme</div>
+            <div class="setting-desc">Switch between light and dark mode for comfortable viewing</div>
+          </div>
+          <div class="toggle-switch" id="darkToggle"></div>
+        </div>
+        <div class="setting-row border-b-0">
+          <div class="setting-info">
+            <div class="setting-label">RTL Layout</div>
+            <div class="setting-desc">Switch to right-to-left layout for Arabic and Hebrew languages</div>
+          </div>
+          <div class="toggle-switch" id="rtlToggle"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Account Actions -->
+    <div class="settings-group">
+      <h3 class="settings-heading">Account Actions</h3>
+      <div class="card p-6">
+        <div class="flex flex-col sm:flex-row gap-4">
+          <button class="btn-secondary flex items-center gap-2">
+            <i class="fas fa-download"></i> Export My Data
+          </button>
+          <button class="btn-danger flex items-center gap-2">
+            <i class="fas fa-trash"></i> Delete Account
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  (function() {
+    // ----- SECTION TOGGLE NAVIGATION -----
+    const sections = document.querySelectorAll('.section-page');
+    const navItems = document.querySelectorAll('.sidebar-item[data-section]');
+    const inlineLinks = document.querySelectorAll('.nav-link[data-section], .active-link[data-section]');
+
+    function showSection(sectionId) {
+      sections.forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById('section-' + sectionId);
+      if (target) target.classList.remove('hidden');
+      
+      navItems.forEach(item => {
+        item.classList.toggle('active', item.dataset.section === sectionId);
+      });
+
+      // Close mobile sidebar
+      const sidebar = document.getElementById('userSidebar');
+      if (window.innerWidth <= 1024 && sidebar) {
+        sidebar.classList.remove('open');
+      }
+    }
+
+    navItems.forEach(item => {
+      item.addEventListener('click', function(e) {
+        e.preventDefault();
+        showSection(this.dataset.section);
+      });
+    });
+
+    inlineLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        showSection(this.dataset.section);
+      });
+    });
+
+    // ----- SIDEBAR RESPONSIVE HAMBURGER -----
+    const sidebar = document.getElementById('userSidebar');
+    const toggle = document.getElementById('sidebarToggle');
+    if (toggle && sidebar) {
+      toggle.addEventListener('click', function(e) {
+        e.stopPropagation();
+        sidebar.classList.toggle('open');
+      });
+      document.addEventListener('click', function(e) {
+        if (window.innerWidth <= 1024 && sidebar.classList.contains('open') && !sidebar.contains(e.target) && !toggle.contains(e.target)) {
+          sidebar.classList.remove('open');
+        }
+      });
+    }
+
+    // ----- LIGHT / DARK MODE -----
+    const themeBtn = document.querySelector('[data-theme-toggle]');
+    const sunIcon = document.querySelector('.theme-icon-sun');
+    const moonIcon = document.querySelector('.theme-icon-moon');
+    const darkToggle = document.getElementById('darkToggle');
+
+    function setTheme(dark) {
+      document.body.classList.toggle('dark', dark);
+      if (sunIcon && moonIcon) {
+        sunIcon.style.display = dark ? 'inline' : 'none';
+        moonIcon.style.display = dark ? 'none' : 'inline';
+      }
+      if (darkToggle) darkToggle.classList.toggle('active', dark);
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    }
+
+    // load saved theme
+    if (localStorage.getItem('theme') === 'dark') setTheme(true);
+    if (themeBtn) {
+      themeBtn.addEventListener('click', function() {
+        setTheme(!document.body.classList.contains('dark'));
+      });
+    }
+    if (darkToggle) {
+      darkToggle.addEventListener('click', function() {
+        setTheme(!document.body.classList.contains('dark'));
+      });
+    }
+
+    // ----- DIRECTION LAYOUT (LTR/RTL) -----
+    const dirBtn = document.querySelector('[data-dir-toggle]');
+    const dirSpan = dirBtn ? dirBtn.querySelector('span') : null;
+    const rtlToggle = document.getElementById('rtlToggle');
+
+    function setDir(rtl) {
+      document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+      if (dirSpan) dirSpan.textContent = rtl ? 'LTR' : 'RTL';
+      if (rtlToggle) rtlToggle.classList.toggle('active', rtl);
+      localStorage.setItem('dir', rtl ? 'rtl' : 'ltr');
+    }
+
+    if (localStorage.getItem('dir') === 'rtl') setDir(true);
+    if (dirBtn) {
+      dirBtn.addEventListener('click', function() {
+        setDir(document.documentElement.dir !== 'rtl');
+      });
+    }
+    if (rtlToggle) {
+      rtlToggle.addEventListener('click', function() {
+        setDir(document.documentElement.dir !== 'rtl');
+      });
+    }
+
+    // ----- GENERIC TOGGLE SWITCHES -----
+    document.querySelectorAll('.toggle-switch:not(#darkToggle):not(#rtlToggle)').forEach(function(el) {
+      el.addEventListener('click', function() {
+        this.classList.toggle('active');
+      });
+    });
+
+    // ----- LOGOUT REDIRECT ROUTINE -----
+    const logoutBtn = document.getElementById('logoutBtn');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        localStorage.clear();
+        window.location.href = '../login.html';
+      });
+    }
+  })();
+</script>
+</body>
+</html>
