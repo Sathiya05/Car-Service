@@ -45,7 +45,7 @@
                     '<path d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" fill="currentColor"/>' +
                     '<path d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10l2-1h2m10 1l2-1V8a1 1 0 00-1-1h-4m-4 8H7m6 0a2 2 0 002-2v-3a2 2 0 00-2-2H9a2 2 0 00-2 2v3a2 2 0 002 2zm6-6h2"/>' +
                   '</div>' +
-                  '<div class="absolute -top-1 -right-1 w-3 h-3 sm:w-3.5 sm:h-3.5 bg-orange-500 rounded-full border-2 border-white nav-logo-badge transition-colors duration-500"></div>' +
+                  '<div class="absolute -top-1 -right-1 w-3 h-3 sm:w-3.5 sm:h-3.5 bg-blue-600 rounded-full border-2 border-white nav-logo-badge transition-colors duration-500"></div>' +
                 '</div>' +
                 '<div class="block">' +
                   '<span class="nav-logo-text text-sm sm:text-lg font-extrabold tracking-tight block leading-tight transition-colors duration-500">Car Service</span>' +
@@ -63,7 +63,7 @@
                       '<div class="flex items-center space-x-3"><span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0"></span><span>Home 1 </span></div>' +
                     '</a>' +
                     '<a href="' + prefix + 'home2.html" class="block px-5 py-3 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 transition-all">' +
-                      '<div class="flex items-center space-x-3"><span class="w-2 h-2 rounded-full bg-orange-500 flex-shrink-0"></span><span>Home 2 </span></div>' +
+                      '<div class="flex items-center space-x-3"><span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0"></span><span>Home 2 </span></div>' +
                     '</a>' +
                   '</div>' +
                 '</div>' +
@@ -87,8 +87,8 @@
                     '</a>' +
                     '<a href="' + prefix + 'user.html" class="block px-5 py-3.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 transition-all">' +
                       '<div class="flex items-center space-x-3">' +
-                        '<div class="w-9 h-9 rounded-lg bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center flex-shrink-0">' +
-                          '<svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>' +
+                        '<div class="w-9 h-9 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center flex-shrink-0">' +
+                          '<svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>' +
                         '</div>' +
                         '<div><span class="font-bold text-gray-900 dark:text-white block">User Dashboard</div>' +
                       '</div>' +
@@ -104,7 +104,7 @@
                 '<button id="desktopRtlToggle" class="hidden lg:flex nav-action-btn p-2.5 rounded-xl transition-all duration-300 hover:bg-blue-600/10 text-xs font-bold" aria-label="Toggle RTL">' +
                   '<span class="desktop-rtl-label">RTL</span>' +
                 '</button>' +
-                '<a href="' + prefix + 'login.html" class="hidden lg:inline-flex items-center px-4 py-2 rounded-xl text-[13px] font-bold border-2 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-blue-500 hover:text-blue-600 dark:hover:border-blue-500 dark:hover:text-blue-400 transition-all duration-300 nav-action-btn">' +
+                '<a href="' + prefix + 'login.html" class="hidden lg:inline-flex items-center px-6 py-1.5 rounded-xl text-[13px] font-bold border-2 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-blue-500 hover:text-blue-600 dark:hover:border-blue-500 dark:hover:text-blue-400 transition-all duration-300 nav-action-btn">' +
                   'Login' +
                 '</a>' +
                 '<a href="' + prefix + 'signup.html" class="hidden sm:flex items-center space-x-1.5 bg-gradient-to-r from-blue-600 to-blue-700 text-white px-5 py-2 rounded-xl text-[13px] font-bold hover:from-blue-700 hover:to-blue-800 transition-all duration-300 shadow-lg shadow-blue-600/25 hover:shadow-blue-600/40 hover:-translate-y-0.5 nav-cta-signup">' +
@@ -155,7 +155,7 @@
                 '<div class="flex items-center space-x-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span><span>Home 1 </span></div>' +
               '</a>' +
               '<a href="' + prefix + 'home2.html" class="mobile-menu-link block pl-10 pr-4 py-2 text-sm rounded-lg transition-colors ' + isActiveHomeSub('home2.html') + '">' +
-                '<div class="flex items-center space-x-2"><span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span><span>Home 2 </span></div>' +
+                '<div class="flex items-center space-x-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span><span>Home 2 </span></div>' +
               '</a>' +
             '</div>' +
           '</div>' +
@@ -175,11 +175,12 @@
           '</div>' +
         '</nav>' +
         '<div class="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700 space-y-2">' +
-          '<a href="' + prefix + 'login.html" class="mobile-menu-link flex items-center justify-center w-full border-2 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 py-2 rounded-lg text-sm font-semibold hover:border-blue-500 hover:text-blue-600 dark:hover:border-blue-500 dark:hover:text-blue-400 transition-all">' +
+          '<a href="' + prefix + 'login.html" class="mobile-menu-link flex items-center justify-center w-full border-2 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 py-2 rounded-xl text-[13px] font-bold hover:border-blue-500 hover:text-blue-600 dark:hover:border-blue-500 dark:hover:text-blue-400 transition-all">' +
             'Login' +
           '</a>' +
-          '<a href="' + prefix + 'signup.html" class="mobile-menu-link flex items-center justify-center w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white py-2 rounded-lg text-sm font-semibold shadow-md shadow-blue-600/20 hover:shadow-blue-600/30 transition-all">' +
-            'Sign Up' +
+          '<a href="' + prefix + 'signup.html" class="mobile-menu-link flex items-center justify-center w-full space-x-1.5 bg-gradient-to-r from-blue-600 to-blue-700 text-white py-2 rounded-xl text-[13px] font-bold shadow-lg shadow-blue-600/25 hover:shadow-blue-600/40 transition-all">' +
+            '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>' +
+            '<span>Sign Up</span>' +
           '</a>' +
         '</div>' +
         '<div class="mt-4 flex items-center gap-2">' +

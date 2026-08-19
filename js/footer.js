@@ -12,7 +12,7 @@ function renderFooter() {
   <footer class="bg-gray-900 dark:bg-gray-950 text-white relative overflow-hidden">
     <!-- Decorative elements -->
     <div class="absolute top-0 left-0 w-96 h-96 bg-blue-600/5 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
-    <div class="absolute bottom-0 right-0 w-80 h-80 bg-orange-500/5 rounded-full translate-x-1/3 translate-y-1/3"></div>
+    <div class="absolute bottom-0 right-0 w-80 h-80 bg-blue-500/5 rounded-full translate-x-1/3 translate-y-1/3"></div>
 
     
 
@@ -58,7 +58,7 @@ function renderFooter() {
 
         <!-- Our Services -->
         <div>
-          <h4 class="text-lg font-semibold mb-6 relative pb-3">Our Services<span class="absolute bottom-0 left-0 w-8 h-0.5 bg-orange-500 rounded-full"></span></h4>
+          <h4 class="text-lg font-semibold mb-6 relative pb-3">Our Services<span class="absolute bottom-0 left-0 w-8 h-0.5 bg-blue-600 rounded-full"></span></h4>
           <ul class="space-y-3">
             <li><a href="${prefix}services.html" class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center space-x-2 group"><svg class="w-3 h-3 text-gray-600 group-hover:text-blue-400 transition-colors flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg><span>Engine Repair</span></a></li>
             <li><a href="${prefix}services.html" class="text-gray-400 hover:text-blue-400 transition-colors text-sm flex items-center space-x-2 group"><svg class="w-3 h-3 text-gray-600 group-hover:text-blue-400 transition-colors flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg><span>Brake Service</span></a></li>

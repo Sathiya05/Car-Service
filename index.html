@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -19,7 +19,7 @@
           colors: {
             primary: '#2563EB',
             secondary: '#111827',
-            accent: '#F97316',
+            accent: '#2563EB',
             light: '#F8FAFC',
             darktext: '#1F2937',
           },
@@ -78,7 +78,7 @@
   </div>
 
   <div id="lightbox" class="lightbox-overlay">
-    <button class="lightbox-close absolute top-6 right-6 text-white text-4xl hover:text-orange-500 z-10">&times;</button>
+    <button class="lightbox-close absolute top-6 right-6 text-white text-4xl hover:text-blue-500 z-10">&times;</button>
     <img id="lightboxImg" src="" alt="Gallery Image">
   </div>
 
@@ -90,7 +90,7 @@
   <!-- Decorative Glow Elements -->
   <div class="absolute inset-0 opacity-20 pointer-events-none">
     <div class="absolute top-20 right-20 w-72 h-72 bg-blue-500 rounded-full blur-3xl"></div>
-    <div class="absolute bottom-20 left-20 w-96 h-96 bg-orange-500 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 left-20 w-96 h-96 bg-blue-600 rounded-full blur-3xl"></div>
   </div>
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-20 w-full">
@@ -107,7 +107,7 @@
         
         <!-- CTA Button (Call Button Removed) -->
         <div class="flex flex-col sm:flex-row gap-4">
-          <button data-book class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 shadow-lg hover:shadow-orange-500/30 flex items-center justify-center gap-2">
+          <button data-book class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 shadow-lg hover:shadow-blue-500/30 flex items-center justify-center gap-2">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
             </svg>
@@ -392,14 +392,14 @@
         <p class="text-gray-600 max-w-2xl mx-auto text-lg">Take advantage of our limited-time deals and save on essential services</p>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        <div class="scale-in bg-gradient-to-br from-orange-50 to-orange-100 p-8 rounded-2xl border border-orange-200 hover:shadow-xl transition-all duration-300 relative overflow-hidden">
+        <div class="scale-in bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-2xl border border-blue-200 hover:shadow-xl transition-all duration-300 relative overflow-hidden">
           <div class="absolute top-4 right-4"><span class="bg-accent text-white text-xs font-bold px-3 py-1 rounded-full">Limited Time</span></div>
           <div class="w-14 h-14 bg-accent rounded-xl flex items-center justify-center mb-5">
             <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
           </div>
           <h3 class="text-2xl font-semibold text-darktext mb-3">15% Off First Service</h3>
           <p class="text-gray-600 mb-6 leading-relaxed">New customers get 15% off their first visit. Experience our premium auto care at a special introductory price.</p>
-          <button data-book class="bg-accent hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-bold transition-all duration-300 shadow-md hover:shadow-lg">Claim Offer</button>
+          <button data-book class="bg-accent hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-bold transition-all duration-300 shadow-md hover:shadow-lg">Claim Offer</button>
         </div>
         <div class="scale-in bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-2xl border border-blue-200 hover:shadow-xl transition-all duration-300 relative overflow-hidden">
           <div class="absolute top-4 right-4"><span class="bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">This Summer</span></div>
@@ -516,7 +516,7 @@
       <h2 class="text-3xl sm:text-4xl font-semibold text-white mb-4">Ready to Get Your Car Serviced?</h2>
       <p class="text-blue-100 text-lg mb-8">Book an appointment today and get 15% off your first service!</p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <button data-book class="bg-accent hover:bg-orange-600 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 shadow-lg hover:shadow-2xl">Book Now</button>
+        <button data-book class="bg-accent hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 shadow-lg hover:shadow-2xl">Book Now</button>
         <a href="tel:+18005551234" class="bg-white hover:bg-gray-100 text-primary px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 shadow-lg hover:shadow-2xl flex items-center justify-center gap-2">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
           Call Us
